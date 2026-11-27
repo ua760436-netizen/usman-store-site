@@ -730,6 +730,37 @@ body{background:var(--page-bg)!important;}
 @media(prefers-reduced-motion:reduce){.footer-page.show{animation:none}.footer-page-title::after,.footer-nav-link:hover::after,.footer-nav-link.active::after{animation:none}}
 
 
+
+/* ---------- V4 requested mobile polish ---------- */
+.site-header{position:sticky!important;justify-content:space-between!important;}
+.header-brand{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;flex:none!important;width:max-content!important;max-width:calc(100% - 150px)!important;text-align:center!important;z-index:1!important;}
+.logo-mark{flex:0 0 46px!important;z-index:2!important;}
+.wishlist-btn{margin-left:auto!important;z-index:2!important;}
+.card .img-wrap{aspect-ratio:1.18/1!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;background:#f7f4ec!important;}
+.card .img-wrap img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;padding:0!important;margin:0!important;}
+/* Download: animated warm red/orange RGB */
+.btn-download{position:relative!important;isolation:isolate!important;background:linear-gradient(110deg,#fffaf0,#fff)!important;border:2px solid transparent!important;background-clip:padding-box!important;color:#76551f!important;box-shadow:0 0 0 1px #ff8b35,0 0 10px #ff4d5d88,0 0 20px #ffb52e66!important;animation:downloadRgbPulse 2.7s linear infinite!important;text-shadow:0 0 7px #ffb52e66!important;}
+.btn-download:before{content:""!important;display:block!important;position:absolute!important;inset:-2px!important;z-index:-1!important;border-radius:inherit!important;background:linear-gradient(120deg,#ff3158,#ff9b27,#ffe45c,#ff3158)!important;background-size:300% 300%!important;filter:blur(5px)!important;opacity:.8!important;animation:downloadRgbFlow 3s linear infinite!important;}
+.btn-download .download-icon{filter:drop-shadow(0 0 5px #ff9b27)!important;}
+@keyframes downloadRgbFlow{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+@keyframes downloadRgbPulse{0%,100%{box-shadow:0 0 0 1px #ff3158,0 0 9px #ff315888,0 0 18px #ff9b2766}50%{box-shadow:0 0 0 1px #ffe45c,0 0 13px #ff9b27aa,0 0 24px #ff315588}}
+/* Share: separate blue/violet RGB motion */
+.btn-share{position:relative!important;isolation:isolate!important;background:linear-gradient(110deg,#f5f3ff,#fff)!important;color:#5141a5!important;border:1.5px solid #7d65ff!important;box-shadow:0 0 9px #4e8dff88,0 0 18px #a45cff66!important;animation:shareRgbPulse 3.1s ease-in-out infinite!important;}
+.btn-share:before{content:"";position:absolute;inset:-2px;z-index:-1;border-radius:inherit;background:linear-gradient(120deg,#247bff,#8c43ff,#e34dff,#247bff);background-size:250% 250%;filter:blur(7px);opacity:.55;animation:shareRgbFlow 3.8s linear infinite;}
+.btn-share svg{filter:drop-shadow(0 0 4px #6f62ff)!important;}
+@keyframes shareRgbFlow{to{background-position:250% 50%}}
+@keyframes shareRgbPulse{0%,100%{box-shadow:0 0 7px #247bff88,0 0 16px #8c43ff55}50%{box-shadow:0 0 12px #e34dff99,0 0 23px #247bff77}}
+/* Credit: independent green/turquoise RGB motion */
+.card-credit{position:relative!important;isolation:isolate!important;border-left:3px solid #16c79a!important;background:linear-gradient(100deg,#f0fff9,#f8fffd)!important;color:#176b57!important;box-shadow:0 0 8px #16c79a66,0 0 15px #24d6c466!important;animation:creditRgbPulse 2.4s ease-in-out infinite!important;}
+.card-credit:after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(100deg,#1bd6a2,#54e5d0,#62c8ff,#1bd6a2);background-size:250% 100%;opacity:.15;animation:creditRgbFlow 3.2s linear infinite;}
+@keyframes creditRgbFlow{to{background-position:250% 0}}
+@keyframes creditRgbPulse{0%,100%{box-shadow:0 0 7px #1bd6a277,0 0 14px #54e5d055}50%{box-shadow:0 0 12px #62c8ff99,0 0 21px #1bd6a277}}
+/* Keep the upper Support & Legal links; hide the duplicate lower accordion list.
+   Its content remains in the DOM for the dedicated information pages. */
+.footer-legal-content{display:none!important;}
+@media(max-width:380px){.header-brand{font-size:12px!important;max-width:calc(100% - 132px)!important;letter-spacing:.2px!important}.logo-mark{width:42px!important;height:42px!important;flex-basis:42px!important}}
+@media(prefers-reduced-motion:reduce){.btn-download,.btn-download:before,.btn-share,.btn-share:before,.card-credit,.card-credit:after{animation:none!important}}
+
 </style>
 
 <style id="usman-store-full-interface-v3">
