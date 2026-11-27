@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Usman Store — Gaming Store</title>
+<title>Usman Store — Premium Gaming Marketplace</title>
 <meta name="description" content="Premium gaming store for cricket games, jerseys, mods and downloads.">
 
 <!-- Fonts -->
@@ -731,6 +731,83 @@ body{background:var(--page-bg)!important;}
 
 
 </style>
+
+<style id="usman-store-full-interface-v3">
+/* Complete interface refresh — original white / champagne-gold palette retained */
+:root{--store-gold:#b58b43;--store-gold-soft:#ead9b6;--store-ink:#242019;--store-muted:#766e60;--store-line:#eee7d9;--store-surface:#fff;--store-shadow:0 12px 34px rgba(55,42,17,.075)}
+html,body{background:#fffefa!important;color:var(--store-ink)!important}
+.site-header{height:72px;padding:10px clamp(16px,4vw,54px)!important;gap:14px!important;background:rgba(255,254,250,.96)!important;border-bottom:1px solid var(--store-line)!important;box-shadow:0 4px 18px rgba(55,42,17,.035)!important}
+.logo-mark{width:46px;height:46px;border-radius:15px!important;background:linear-gradient(145deg,#d9bd82,#987036)!important;box-shadow:0 7px 18px #b58b4328!important}
+.header-brand{font-size:clamp(14px,2vw,19px)!important;letter-spacing:.5px!important;color:#30291d!important}
+.icon-btn{width:44px;height:44px;border-radius:14px!important;background:#fff!important;border:1px solid #e9e1d2!important;color:#6f572c!important}
+.wishlist-btn{background:linear-gradient(145deg,#c7a365,#987036)!important;color:#fff!important}
+.banner-wrap{margin:18px clamp(14px,3vw,42px) 0!important;border:1px solid #d8c49c!important;border-radius:22px!important;box-shadow:0 12px 30px #80612a16!important;animation:none!important}
+.banner-inner{border-radius:21px!important}
+.hero{max-width:1180px;margin:0 auto;padding:clamp(36px,6vw,72px) 20px 28px!important;text-align:left!important}
+.hero .eyebrow{justify-content:flex-start!important;font-size:11px!important;letter-spacing:2.5px!important;margin-bottom:15px!important;color:#9a742f!important;filter:none!important}
+.hero h1{font-size:clamp(32px,6vw,62px)!important;letter-spacing:-1.8px!important;line-height:1.02!important;margin-bottom:16px!important;background:linear-gradient(110deg,#76521e,#b58b43 48%,#d4b77b)!important;-webkit-background-clip:text!important;background-clip:text!important;text-shadow:none!important;animation:none!important}
+.hero p{margin:0!important;max-width:570px!important;color:#706858!important;font-size:clamp(14px,1.7vw,17px)!important;line-height:1.8!important}
+.stats{justify-content:flex-start!important;gap:12px!important;margin:28px 0 0!important}
+.stat{min-width:116px;padding:14px 17px;border:1px solid #eee5d5;border-radius:17px;background:#fff;box-shadow:0 5px 18px #5b472014}
+.stat-icon{width:30px;height:30px;border-radius:10px!important;background:#f7f1e5!important;border:1px solid #e9dcc0!important}
+.stat .num{font-size:22px!important;background:linear-gradient(135deg,#8c672c,#c6a15b)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.stat .lbl{letter-spacing:1px!important;color:#817766!important}
+.browse-section{max-width:1180px;margin:30px auto 0!important;padding:24px clamp(16px,3vw,30px)!important;border:1px solid #eee7da;border-radius:24px;background:#fff;box-shadow:var(--store-shadow)}
+.browse-title{font-size:clamp(22px,3vw,30px)!important;letter-spacing:-.8px!important;margin-bottom:20px!important;color:#2c261c!important}
+.cat-grid{gap:10px!important}
+.cat-btn{min-height:48px!important;border-radius:13px!important;background:#faf8f3!important;border:1px solid #e9e1d2!important;color:#5b503d!important;font-size:13px!important;font-weight:700!important}
+.cat-btn.active{background:linear-gradient(135deg,#b58b43,#8d682d)!important;color:white!important;box-shadow:0 7px 18px #a17a3b30!important}
+.browse-search{height:54px!important;margin-top:22px!important;border-radius:14px!important;border:1px solid #e4dac7!important;background:#fcfbf8!important}
+.browse-search:focus-within{border-color:#b58b43!important;box-shadow:0 0 0 4px #b58b431b!important}
+.browse-sort select,.budget-row input{border-radius:13px!important;border-color:#e4dac7!important;background:#fcfbf8!important;font-size:14px!important}
+.section-label{max-width:1180px;margin:32px auto 12px!important;padding:0 20px!important;color:#786a50!important;letter-spacing:1.8px!important}
+.recent-row{padding-left:clamp(16px,3vw,30px)!important}
+.recent-item{border-radius:16px!important;border-color:#e9e1d2!important;box-shadow:0 5px 16px #5b472010!important}
+.product-grid{max-width:1240px!important;margin:0 auto!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:17px!important;padding:18px clamp(14px,3vw,30px) 55px!important}
+@media(min-width:650px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(min-width:1020px){.product-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.card{border:1px solid #eee6d8!important;border-radius:20px!important;background:#fff!important;box-shadow:0 7px 24px rgba(58,43,15,.055)!important;overflow:hidden!important;transition:transform .2s ease,box-shadow .2s ease!important}
+@media(hover:hover){.card:hover{transform:translateY(-5px)!important;box-shadow:0 16px 34px rgba(58,43,15,.12)!important;border-color:#d9c59d!important}}
+.card .img-wrap{aspect-ratio:1.18/1!important;background:linear-gradient(145deg,#faf8f2,#f0eadc)!important}
+.card .img-wrap img{object-fit:contain!important;padding:10px!important}
+.zoom-btn,.wish-heart{width:34px!important;height:34px!important;border-radius:11px!important;background:rgba(45,37,23,.72)!important;border:1px solid #ffffff50!important}
+.card-body{padding:15px!important;gap:9px!important}
+.card-title{font-size:14px!important;font-weight:750!important;line-height:1.45!important;color:#2e281e!important;min-height:40px}
+.card-price{font-size:16px!important;color:#98702f!important;background:none!important;-webkit-text-fill-color:#98702f!important}
+.card-rating{font-size:12px!important;color:#8a7651!important}
+.card-desc{font-size:12px!important;color:#756e62!important;line-height:1.6!important}
+.card-credit{background:#faf6ed!important;color:#6b542c!important;border-left-color:#b58b43!important}
+.card-actions{gap:8px!important}
+.card-actions .btn{min-height:43px!important;border-radius:12px!important;font-size:12px!important;letter-spacing:.1px!important}
+.btn-download{background:linear-gradient(135deg,#f8f2e5,#fff)!important;border:1.5px solid #b58b43!important;color:#76551f!important;box-shadow:0 5px 14px #b58b431c!important;text-shadow:none!important;animation:none!important}
+.btn-download:before{display:none!important}
+.btn-whatsapp{box-shadow:none!important}
+.btn-share{background:#f5f0e5!important;color:#76551f!important;border:1px solid #e7dcc6!important;box-shadow:none!important}
+.card-customer-tools{border-color:#eee6d8!important;background:#fcfbf8!important;border-radius:14px!important}
+.card-customer-tools input,.card-customer-tools textarea{border-color:#e7dfd1!important;border-radius:10px!important}
+.footer{margin-top:25px!important;padding:50px clamp(18px,5vw,65px) 24px!important;background:#f8f5ed!important;border-top:1px solid #e9dfcb!important}
+.footer-inner{max-width:1180px!important}
+.footer-brand{background:linear-gradient(100deg,#8e672b,#c6a15b)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.footer-description{max-width:620px!important;color:#6c6559!important}
+.footer-column{gap:13px!important}
+.footer-nav-link{font-size:14px!important;color:#655b49!important}
+.footer-heading{color:#80632f!important;letter-spacing:1.2px!important}
+.footer-payments .payment-pills span{background:#fff!important;border:1px solid #e8ddc8!important;color:#765a2a!important;border-radius:999px!important;padding:9px 13px!important}
+.footer-copy{border-color:#e8dfcf!important;color:#827966!important}
+.fab-whatsapp{box-shadow:0 8px 22px #168c4b38!important}
+.usman-ai-launch{box-shadow:0 8px 22px #b58b4330!important}
+.overlay{background:rgba(32,26,17,.55)!important}
+.modal{background:#fffefa!important;border:1px solid #e7dcc6!important;box-shadow:0 20px 60px #34271325!important}
+.modal-head h3{color:#30291d!important}
+.btn-primary{background:linear-gradient(135deg,#b58b43,#8d682d)!important;box-shadow:0 7px 18px #a17a3b30!important}
+.admin-shell{background:#fffefa!important}
+.admin-sidebar{background:linear-gradient(180deg,#fffefa,#f4efe4)!important}
+.admin-nav-item.active{background:#f3ead8!important;color:#76551f!important;box-shadow:inset 0 0 0 1px #ddc99f!important}
+.admin-title{background:linear-gradient(135deg,#8e672b,#c6a15b)!important;-webkit-background-clip:text!important;background-clip:text!important}
+@media(max-width:640px){.site-header{height:64px!important;padding:8px 12px!important}.hero{padding-top:32px!important}.stats{gap:8px!important}.stat{min-width:calc(33.333% - 6px);padding:11px 7px!important}.stat .num{font-size:18px!important}.stat .lbl{font-size:9px!important;letter-spacing:.7px!important}.browse-section{margin:18px 12px 0!important;padding:19px 14px!important;border-radius:19px!important}.product-grid{gap:11px!important;padding:14px 11px 40px!important}.card{border-radius:16px!important}.card-body{padding:11px!important}.card-title{font-size:12.5px!important;min-height:36px}.card-actions .btn{font-size:10.5px!important;padding:9px 8px!important}.card-customer-tools{padding:9px!important}.footer{padding:38px 20px 22px!important}}
+@media(prefers-reduced-motion:reduce){.card,.cat-btn,.footer-nav-link{transition:none!important}}
+</style>
+
 </head>
 <body>
 
