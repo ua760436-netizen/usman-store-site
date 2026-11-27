@@ -711,6 +711,24 @@ body{background:var(--page-bg)!important;}
 .footer-copy{max-width:1180px;margin:0 auto;padding:22px 0 4px;border-top:1px solid #ece8e0;color:#85808a;font-size:13px;text-align:center;}
 @media(min-width:760px){.footer-about{margin-bottom:50px}.footer-columns{grid-template-columns:1fr 1fr;max-width:760px}.footer-legal-content{margin-left:0}.footer{padding-left:5vw;padding-right:5vw;}}
 @media(max-width:520px){.footer{padding:42px 26px 24px}.footer-columns{grid-template-columns:1fr;gap:34px}.footer-description{font-size:15px}.social-btn{width:58px;height:58px;min-width:58px}.footer-nav-link{font-size:16px}}
+/* ---------- Dedicated footer information pages ---------- */
+.footer-nav-link{position:relative;display:inline-flex;width:max-content;max-width:100%;padding:3px 0 9px;text-decoration:none!important;}
+.footer-nav-link::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:3px;border-radius:99px;background:linear-gradient(90deg,#ff3158,#ffb52e,#54d982,#27c9ff,#765bff,#ee4bd5);background-size:200% 100%;transition:right .28s ease;}
+.footer-nav-link:hover::after,.footer-nav-link.active::after{right:0;animation:footerRgbLine 2.5s linear infinite;}
+@keyframes footerRgbLine{to{background-position:200% 0}}
+.footer-page{position:fixed;inset:0;z-index:180;background:#fffefa;color:#242019;display:none;overflow-y:auto;overscroll-behavior:contain;}
+.footer-page.show{display:block;animation:footerPageIn .22s ease both;}
+@keyframes footerPageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.footer-page-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:15px 20px;background:rgba(255,254,250,.96);border-bottom:1px solid #ece8e0;backdrop-filter:blur(12px);}
+.footer-page-back{width:42px;height:42px;flex:0 0 42px;border:1px solid #e6e1d8;border-radius:50%;background:#f5f3ee;color:#28231b;font-size:22px;display:grid;place-items:center;}
+.footer-page-title{font-size:18px;font-weight:800;margin:0;color:#28231b;}
+.footer-page-title::after{content:"";display:block;width:62px;height:4px;margin-top:8px;border-radius:8px;background:linear-gradient(90deg,#ff3158,#ffb52e,#54d982,#27c9ff,#765bff,#ee4bd5);background-size:200% 100%;animation:footerRgbLine 2.5s linear infinite;}
+.footer-page-body{width:min(820px,100%);margin:0 auto;padding:28px 24px 60px;font-size:15px;line-height:1.85;color:#5c5660;}
+.footer-page-body p{margin:0 0 16px;}
+.footer-page-body a{color:#7153c7;text-decoration:underline;overflow-wrap:anywhere;}
+.footer-page-body ul{padding-left:22px;}
+@media(prefers-reduced-motion:reduce){.footer-page.show{animation:none}.footer-page-title::after,.footer-nav-link:hover::after,.footer-nav-link.active::after{animation:none}}
+
 
 </style>
 </head>
@@ -853,6 +871,12 @@ body{background:var(--page-bg)!important;}
   </div>
   <div class="footer-copy">© <span id="yearNow"></span> <span id="footerStoreName">Usman Store</span>. All Rights Reserved.</div>
 </footer>
+
+<!-- Dedicated pages opened from Support & Legal footer links -->
+<section class="footer-page" id="footerPage" aria-hidden="true" aria-modal="true" role="dialog" aria-labelledby="footerPageTitle">
+  <header class="footer-page-top"><button class="footer-page-back" id="footerPageBack" type="button" aria-label="Go back">‹</button><h1 class="footer-page-title" id="footerPageTitle">About Us</h1></header>
+  <article class="footer-page-body" id="footerPageBody"></article>
+</section>
 
 <!-- ============ TOASTS ============ -->
 <div class="toast-stack" id="toastStack"></div>
@@ -1258,7 +1282,16 @@ if(!Array.isArray(recentlyViewedIds)) recentlyViewedIds = [];
 --------------------------------------------------------------- */
 function $(id){ return document.getElementById(id); }
 function debounce(fn, ms){ let t; return (...a)=>{ clearTimeout(t); t=setTimeout(()=>fn(...a), ms); }; }
-scheduleRatingsRender = debounce(()=>{ renderProducts(); if(isAdmin) renderDashboard(); }, 140);
+scheduleRatingsRender = debounce(()=>{
+  // Update visible rating labels in place; rebuilding every product card was causing
+  // unnecessary DOM work and delayed image/product presentation on mobile.
+  document.querySelectorAll('#productGrid .card[data-id]').forEach(card=>{
+    const id=card.getAttribute('data-id'), el=card.querySelector(`#cardRating-${CSS.escape(id)}`);
+    if(!el) return;
+    const r=ratingFor(id); el.textContent=r.count ? ('★ '+r.avg.toFixed(1)+' ('+r.count+')') : 'No ratings yet';
+  });
+  if(isAdmin) renderDashboard();
+}, 140);
 function escapeHtml(str){
   return String(str||"").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 }
@@ -1613,7 +1646,7 @@ function renderProducts(){
     </div>`;
     return;
   }
-  grid.innerHTML = list.map(p=>{
+  grid.innerHTML = list.map((p,index)=>{
     const rating = ratingFor(p.id);
     const wished = wishlist.has(p.id);
     const hasDesc = p.description && p.description.trim().length;
@@ -1622,7 +1655,7 @@ function renderProducts(){
       <div class="img-wrap" data-action="open" data-id="${p.id}">
         <button class="zoom-btn" data-action="zoom" data-id="${p.id}" title="View full image">🔍</button>
         <button class="wish-heart ${wished?'active':''}" data-action="wish" data-id="${p.id}">❤</button>
-        <img loading="lazy" decoding="async" src="${escapeHtml(cldUrl(productImages(p)[0],400)||'')}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%231a1330%22/></svg>'" alt="${escapeHtml(p.title)}">
+        <img loading="${index<4?'eager':'lazy'}" fetchpriority="${index<4?'high':'auto'}" decoding="async" src="${escapeHtml(cldUrl(productImages(p)[0],400)||'')}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22><rect width=%22200%22 height=%22200%22 fill=%22%231a1330%22/></svg>'" alt="${escapeHtml(p.title)}">
       </div>
       <div class="card-body">
         <div class="card-title" data-action="open" data-id="${p.id}">${escapeHtml(p.title)}</div>
@@ -2166,6 +2199,58 @@ function renderSocialFooter(){
 }
 $("yearNow").textContent = new Date().getFullYear();
 renderSocialFooter();
+
+/* ---------------------------------------------------------------
+   11A. FOOTER PAGE NAVIGATION
+   Support/legal links open a clean dedicated reading page instead of
+   expanding inline accordions. Browser back and the page back button work.
+--------------------------------------------------------------- */
+(function initFooterPages(){
+  const page=$('footerPage'), title=$('footerPageTitle'), body=$('footerPageBody'), back=$('footerPageBack');
+  if(!page || !title || !body || !back) return;
+  const pageMap={
+    'about-us':{title:'About Us',id:'about-us'},
+    'contact-support':{title:'Contact Admin',id:'contact-support'},
+    'privacy-policy':{title:'Privacy Policy',id:'privacy-policy'},
+    'terms-conditions':{title:'Terms of Service',id:'terms-conditions'},
+    'refund-policy':{title:'Refund / Return Policy',id:'refund-policy'}
+  };
+  let activePageKey='';
+  function closePage(fromPop){
+    if(!page.classList.contains('show')) return;
+    page.classList.remove('show'); page.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+    document.querySelectorAll('.footer-nav-link.active').forEach(a=>a.classList.remove('active'));
+    activePageKey='';
+    if(!fromPop && location.hash.startsWith('#info-')) history.back();
+  }
+  function openPage(key, push=true){
+    const cfg=pageMap[key], source=cfg && $(cfg.id);
+    if(!cfg || !source) return;
+    activePageKey=key; title.textContent=cfg.title;
+    const content=source.querySelector('div');
+    body.innerHTML=content ? content.innerHTML : '';
+    page.classList.add('show'); page.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden'; page.scrollTop=0;
+    document.querySelectorAll('.footer-nav-link.active').forEach(a=>a.classList.remove('active'));
+    const active=document.querySelector(`.footer-column[aria-label="Support and legal"] a[href="#${key}"]`);
+    if(active) active.classList.add('active');
+    if(push && location.hash !== '#info-'+key) history.pushState({footerInfo:key},'', '#info-'+key);
+  }
+  document.querySelectorAll('.footer-column[aria-label="Support and legal"] .footer-nav-link').forEach(a=>{
+    const key=(a.getAttribute('href')||'').slice(1);
+    if(!pageMap[key]) return;
+    a.addEventListener('click',e=>{e.preventDefault();openPage(key,true);});
+  });
+  back.addEventListener('click',()=>closePage(false));
+  window.addEventListener('popstate',()=>{
+    const key=location.hash.startsWith('#info-')?location.hash.slice(6):'';
+    if(pageMap[key]) openPage(key,false); else closePage(true);
+  });
+  if(location.hash.startsWith('#info-')){
+    const key=location.hash.slice(6); if(pageMap[key]) openPage(key,false);
+  }
+})();
 
 /* ---------------------------------------------------------------
    12. TOASTS wired for global errors
