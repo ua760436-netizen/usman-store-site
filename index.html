@@ -677,6 +677,41 @@ body{background:var(--page-bg)!important;}
 .budget-row input{flex:1;min-width:0;width:auto;padding:10px 12px;border:1px solid var(--panel-border);border-radius:12px;background:var(--panel);color:var(--text);font:inherit;font-size:14px;}
 .results-line{margin:20px 0 4px;font-size:13px;color:var(--muted);scroll-margin-top:84px;}
 .results-line strong{color:var(--text);}
+
+/* ---------- Reference-inspired clean footer layout ---------- */
+.footer{padding:54px 26px 26px;text-align:left;background:#fffefa;color:#242019;border-top:1px solid #eee9df;}
+.footer-inner{width:100%;max-width:1180px;margin:0 auto;}
+.footer-about{max-width:760px;margin-bottom:44px;}
+.footer-brand{margin:0 0 22px;font-size:clamp(25px,5vw,32px);font-weight:850;letter-spacing:-.7px;background:linear-gradient(100deg,#a64ce8,#5b72ee);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 5px 18px rgba(145,85,230,.18);}
+.footer-description{margin:0 0 24px;color:#5e5a62;font-size:16px;line-height:1.65;}
+.footer-heading{margin:0 0 16px;color:#4c4850;font-size:14px;font-weight:800;letter-spacing:.35px;}
+.social-row{display:flex;justify-content:flex-start;align-items:center;gap:13px;flex-wrap:wrap;}
+.social-btn{width:60px;height:60px;min-width:60px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#f1f3f7;border:1px solid #e3e6ed;box-shadow:0 2px 5px rgba(25,35,55,.035);transition:transform .18s ease,box-shadow .18s ease;}
+.social-btn:active{transform:scale(.94);}
+.social-icon{width:100%;height:100%;border-radius:50%;display:flex;align-items:center;justify-content:center;background:transparent!important;color:#30323a!important;}
+.social-icon svg{width:22px;height:22px;fill:currentColor;}
+.social-label{display:none;}
+.footer-columns{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin:0 0 42px;}
+.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:15px;}
+.footer-column .footer-heading{margin-bottom:5px;}
+.footer-nav-link{font-size:16px;line-height:1.35;color:#5b5860;transition:color .18s ease;}
+.footer-nav-link:hover{color:#8055d9;}
+.footer-legal-content{max-width:780px;margin:0 0 42px;}
+.footer-legal-content details{border:0;border-bottom:1px solid #ece8e0;border-radius:0;background:transparent;margin:0;padding:0 2px;}
+.footer-legal-content summary{list-style:none;cursor:pointer;padding:15px 0;font-size:15px;font-weight:650;color:#514d55;}
+.footer-legal-content summary::-webkit-details-marker{display:none;}
+.footer-legal-content summary:after{content:"＋";float:right;color:#77717e;font-size:17px;}
+.footer-legal-content details[open] summary:after{content:"−";}
+.footer-legal-content details div{padding:0 0 16px;color:#69646d;font-size:13px;line-height:1.7;}
+.footer-legal-content a{color:#7153c7;text-decoration:underline;}
+.footer-payments{margin-bottom:38px;}
+.payment-pills{display:flex;gap:10px;flex-wrap:wrap;}
+.payment-pills span{display:inline-flex;padding:11px 17px;border-radius:999px;background:#f1f3f7;border:1px solid #e4e7ee;color:#55515b;font-size:13px;font-weight:700;}
+.footer-payments p{color:#85808a;font-size:13px;margin:17px 0 0;}
+.footer-copy{max-width:1180px;margin:0 auto;padding:22px 0 4px;border-top:1px solid #ece8e0;color:#85808a;font-size:13px;text-align:center;}
+@media(min-width:760px){.footer-about{margin-bottom:50px}.footer-columns{grid-template-columns:1fr 1fr;max-width:760px}.footer-legal-content{margin-left:0}.footer{padding-left:5vw;padding-right:5vw;}}
+@media(max-width:520px){.footer{padding:42px 26px 24px}.footer-columns{grid-template-columns:1fr;gap:34px}.footer-description{font-size:15px}.social-btn{width:58px;height:58px;min-width:58px}.footer-nav-link{font-size:16px}}
+
 </style>
 </head>
 <body>
@@ -775,23 +810,48 @@ body{background:var(--page-bg)!important;}
 
 <!-- ============ SOCIAL FOOTER ============ -->
 <footer class="footer">
-  <div class="footer-title">CONNECT WITH US</div>
-  <div class="footer-subtitle">Stay connected with Usman Store</div>
-  <div class="social-row" id="socialRow"></div>
-  <nav class="legal-links" aria-label="Store policies">
-    <a href="#privacy-policy">Privacy Policy</a><span>·</span>
-    <a href="#terms-conditions">Terms &amp; Conditions</a><span>·</span>
-    <a href="#refund-policy">Refund Policy</a><span>·</span>
-    <a href="#contact-support">Contact &amp; Support</a><span>·</span>
-    <a id="footerSupportEmailLink" href="mailto:ua760436@gmail.com">Email Support</a>
-  </nav>
-  <div class="legal-content">
-    <details id="privacy-policy"><summary>Privacy Policy</summary><div><p>Usman Store may process information you choose to provide, such as account details, product reviews, ratings, and messages sent for support. The store uses Firebase services for sign-in and store data, and Cloudinary for product images. These service providers process data under their own terms and privacy policies.</p><p>Please do not post passwords, payment card details, or other sensitive information in reviews or messages. Information is used to operate the store, display submitted reviews, provide downloads or application instructions, and respond to support requests. Contact the store if you want to ask about your submitted information.</p><p>This policy should be reviewed and updated if the store's data practices or service providers change.</p></div></details>
-    <details id="terms-conditions"><summary>Terms &amp; Conditions</summary><div><p>By using Usman Store, you agree to use the site lawfully and provide accurate information when contacting the store or submitting a review.</p><p>Product descriptions, prices, availability, download links, and application instructions are provided on each product listing and may change. Check the listing carefully before placing an order or applying. You are responsible for meeting any third-party website or service requirements linked from a product.</p><p>Do not misuse the website, interfere with its operation, upload unlawful content, or submit misleading reviews. Product names and third-party trademarks belong to their respective owners.</p></div></details>
-    <details id="refund-policy"><summary>Refund Policy</summary><div><p>For paid products, contact Usman Store support as soon as possible if an order is incorrect, a payment issue occurs, or the supplied item does not work as described. Include your order details, but never share passwords or full card information.</p><p>Digital products may not be refundable after a valid download or delivery, except where required by applicable law or where the store confirms an error. Any refund or replacement request will be reviewed individually. Confirm product details before paying.</p></div></details>
-    <details id="contact-support"><summary>Contact &amp; Support</summary><div><p>For order help, download issues, or questions about applying, email us at <a id="supportEmailInline" href="mailto:ua760436@gmail.com">ua760436@gmail.com</a>. Include the product name and a short description of the issue.</p><p>Support response times may vary. Never send your account password or one-time verification code.</p></div></details>
+  <div class="footer-inner">
+    <section class="footer-about">
+      <h2 class="footer-brand">Usman Store</h2>
+      <p class="footer-description">Gaming products, selected top-ups, free game listings, and direct customer support.</p>
+      <h3 class="footer-heading">FOLLOW US</h3>
+      <div class="social-row" id="socialRow" aria-label="Social media links"></div>
+    </section>
+
+    <div class="footer-columns">
+      <nav class="footer-column" aria-label="Quick navigation">
+        <h3 class="footer-heading">QUICK NAVIGATION</h3>
+        <a href="#" class="footer-nav-link">Home</a>
+        <a href="#productGrid" class="footer-nav-link">Store</a>
+        <a href="#browseSection" class="footer-nav-link">Free Games</a>
+        <a href="#browseSection" class="footer-nav-link">Categories</a>
+      </nav>
+
+      <nav class="footer-column" aria-label="Support and legal">
+        <h3 class="footer-heading">SUPPORT &amp; LEGAL</h3>
+        <a href="#about-us" class="footer-nav-link">About Us</a>
+        <a href="#contact-support" class="footer-nav-link">Contact Admin</a>
+        <a href="#privacy-policy" class="footer-nav-link">Privacy Policy</a>
+        <a href="#terms-conditions" class="footer-nav-link">Terms of Service</a>
+        <a href="#refund-policy" class="footer-nav-link">Refund / Return Policy</a>
+      </nav>
+    </div>
+
+    <section class="footer-legal-content">
+      <details id="about-us"><summary>About Us</summary><div><p>Usman Store is a gaming-focused store featuring gaming products, selected top-ups, free game listings, and customer support.</p></div></details>
+      <details id="privacy-policy"><summary>Privacy Policy</summary><div><p>Usman Store may process information you choose to provide, such as account details, product reviews, ratings, and messages sent for support. The store uses Firebase services for sign-in and store data, and Cloudinary for product images. These service providers process data under their own terms and privacy policies.</p><p>Please do not post passwords, payment card details, or other sensitive information in reviews or messages. Information is used to operate the store, display submitted reviews, provide downloads or application instructions, and respond to support requests. Contact the store if you want to ask about your submitted information.</p><p>This policy should be reviewed and updated if the store's data practices or service providers change.</p></div></details>
+      <details id="terms-conditions"><summary>Terms of Service</summary><div><p>By using Usman Store, you agree to use the site lawfully and provide accurate information when contacting the store or submitting a review.</p><p>Product descriptions, prices, availability, download links, and application instructions are provided on each product listing and may change. Check the listing carefully before placing an order or applying. You are responsible for meeting any third-party website or service requirements linked from a product.</p><p>Do not misuse the website, interfere with its operation, upload unlawful content, or submit misleading reviews. Product names and third-party trademarks belong to their respective owners.</p></div></details>
+      <details id="refund-policy"><summary>Refund / Return Policy</summary><div><p>For paid products, contact Usman Store support as soon as possible if an order is incorrect, a payment issue occurs, or the supplied item does not work as described. Include your order details, but never share passwords or full card information.</p><p>Digital products may not be refundable after a valid download or delivery, except where required by applicable law or where the store confirms an error. Any refund or replacement request will be reviewed individually. Confirm product details before paying.</p></div></details>
+      <details id="contact-support"><summary>Contact Admin</summary><div><p>For order help, download issues, or questions about applying, email us at <a id="supportEmailInline" href="mailto:ua760436@gmail.com">ua760436@gmail.com</a>. Include the product name and a short description of the issue.</p><p>Support response times may vary. Never send your account password or one-time verification code.</p><a id="footerSupportEmailLink" href="mailto:ua760436@gmail.com">Email Support</a></div></details>
+    </section>
+
+    <section class="footer-payments">
+      <h3 class="footer-heading">SECURE PAYMENTS</h3>
+      <div class="payment-pills"><span>Secure Checkout</span><span>Order Support</span></div>
+      <p>Manual order confirmation • Customer support available</p>
+    </section>
   </div>
-  <div class="footer-copy">© <span id="yearNow"></span> <span id="footerStoreName">Usman Store</span>. All rights reserved.</div>
+  <div class="footer-copy">© <span id="yearNow"></span> <span id="footerStoreName">Usman Store</span>. All Rights Reserved.</div>
 </footer>
 
 <!-- ============ TOASTS ============ -->
@@ -2102,7 +2162,7 @@ function renderSocialFooter(){
       <span class="social-icon" style="background:${m.color}">${m.icon}</span><span class="social-label">${label}</span></a>`;
   }).join("");
   wrap.innerHTML = html;
-  footer.classList.toggle("hidden", !html);
+  wrap.classList.toggle("hidden", !html);
 }
 $("yearNow").textContent = new Date().getFullYear();
 renderSocialFooter();
