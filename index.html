@@ -653,6 +653,30 @@ body{background:var(--page-bg)!important;}
 .wa-channel-btn svg{width:18px;height:18px;flex:0 0 18px;fill:#fff;}
 .wa-channel-btn:active{transform:scale(.97);}
 .pd-wa-channel{margin-top:8px;}
+/* ---------- Browse by Category (grid) + search + sort ---------- */
+.header-brand{flex:1;min-width:0;font-family:'Orbitron',sans-serif;font-weight:800;font-size:15px;letter-spacing:1px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-transform:uppercase;}
+.browse-section{padding:6px 20px 4px;margin-top:26px;scroll-margin-top:84px;}
+.browse-title{font-size:26px;font-weight:800;letter-spacing:-.3px;color:var(--text);margin:0 0 16px;}
+.cat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.cat-btn{min-height:54px;padding:12px 10px;border-radius:18px;border:1px solid var(--panel-border);background:var(--panel);color:var(--text);
+  font-size:15px;font-weight:600;line-height:1.25;text-align:center;display:flex;align-items:center;justify-content:center;overflow-wrap:anywhere;
+  transition:transform .18s ease,box-shadow .2s ease,background .2s ease;-webkit-tap-highlight-color:transparent;}
+.cat-btn:active{transform:scale(.96);}
+.cat-btn.active{background:linear-gradient(135deg,#9b5cff,#3b82f6);border-color:transparent;color:#fff;box-shadow:0 8px 24px rgba(99,102,241,.45);}
+.browse-search{display:flex;align-items:center;gap:10px;margin-top:26px;padding:0 16px;height:54px;border-radius:16px;border:1.5px solid rgba(56,189,248,.55);background:var(--panel);color:var(--muted);transition:box-shadow .2s ease,border-color .2s ease;}
+.browse-search:focus-within{border-color:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.18);}
+.browse-search svg{width:21px;height:21px;flex:0 0 21px;}
+.browse-search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:var(--text);font-size:16px;}
+.browse-search input::placeholder{color:var(--muted2);}
+.browse-sort{position:relative;margin-top:14px;}
+.browse-sort select{width:100%;height:54px;padding:0 44px 0 16px;border-radius:16px;border:1.5px solid rgba(56,189,248,.55);background:var(--panel);color:var(--text);font-size:16px;appearance:none;-webkit-appearance:none;outline:none;}
+.browse-sort select:focus{border-color:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.18);}
+.browse-sort svg{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--text);pointer-events:none;}
+.budget-row{display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:nowrap;}
+.budget-row label{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;}
+.budget-row input{flex:1;min-width:0;width:auto;padding:10px 12px;border:1px solid var(--panel-border);border-radius:12px;background:var(--panel);color:var(--text);font:inherit;font-size:14px;}
+.results-line{margin:20px 0 4px;font-size:13px;color:var(--muted);scroll-margin-top:84px;}
+.results-line strong{color:var(--text);}
 </style>
 </head>
 <body>
@@ -660,10 +684,7 @@ body{background:var(--page-bg)!important;}
 <!-- ============ HEADER ============ -->
 <header class="site-header">
   <div class="logo-mark" id="logoMark"><span id="logoLetter">U</span><img id="logoImg" class="hidden" alt="logo" decoding="async"></div>
-  <div class="search-wrap">
-    <input id="searchInput" type="text" placeholder="" autocomplete="off">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-  </div>
+  <div class="header-brand" id="headerBrand">Usman Store</div>
   <button class="icon-btn wishlist-btn" id="wishlistBtn" title="Wishlist">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10.1-9.1C.4 8.8 1.8 5 5.4 4.2c2.1-.5 4 .4 5 2 1-1.6 2.9-2.5 5-2 3.6.8 5 4.6 3.5 7.7C19.5 16.4 12 21 12 21z"/></svg>
     <span class="wishlist-count" id="wishlistCount">0</span>
@@ -693,23 +714,33 @@ body{background:var(--page-bg)!important;}
   </div>
 </section>
 
-<!-- ============ CATEGORIES ============ -->
-<div class="section-label"><span>Browse Categories</span>
-  <button class="gear-btn" id="hiddenGear" title="Filters">⚙</button>
-</div>
-<div class="scroll-row" id="categoryRow"></div>
+<!-- ============ BROWSE: CATEGORIES + SEARCH + SORT ============ -->
+<section class="browse-section" id="browseSection">
+  <h2 class="browse-title">Browse by Category</h2>
+  <div class="cat-grid" id="categoryRow"></div>
 
-<!-- ============ SORT/FILTER ============ -->
-<div class="scroll-row" id="sortRow" style="margin-top:4px;">
-  <button class="pill sort active" data-sort="newest">🕐 Newest</button>
-  <button class="pill sort" data-sort="lowhigh">Price: Low to High</button>
-  <button class="pill sort" data-sort="highlow">Price: High to Low</button>
-</div>
-<div style="display:flex;align-items:center;gap:10px;margin:10px 0 14px;flex-wrap:wrap;">
-  <label for="maxPriceFilter" style="font-size:12px;font-weight:700;color:var(--muted);">BUDGET FILTER</label>
-  <input id="maxPriceFilter" type="number" min="0" step="1" inputmode="numeric" placeholder="Max budget (PKR)" aria-label="Maximum budget in Pakistani rupees" style="width:190px;max-width:65%;padding:10px 12px;border:1px solid var(--panel-border);border-radius:12px;background:var(--panel);color:var(--text);font:inherit;font-size:13px;">
-  <button id="clearBudgetFilter" type="button" class="pill">Clear</button>
-</div>
+  <label class="browse-search" for="searchInput">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    <input id="searchInput" type="text" placeholder="Search games, top-ups, accounts..." autocomplete="off" enterkeyhint="search">
+  </label>
+
+  <div class="browse-sort">
+    <select id="sortSelect" aria-label="Sort products">
+      <option value="newest">Newest</option>
+      <option value="lowhigh">Price: Low to High</option>
+      <option value="highlow">Price: High to Low</option>
+    </select>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+
+  <div class="budget-row">
+    <label for="maxPriceFilter">BUDGET FILTER</label>
+    <input id="maxPriceFilter" type="number" min="0" step="1" inputmode="numeric" placeholder="Max budget (PKR)" aria-label="Maximum budget in Pakistani rupees">
+    <button id="clearBudgetFilter" type="button" class="pill">Clear</button>
+  </div>
+
+  <div class="results-line" id="resultsLine"></div>
+</section>
 
 <!-- ============ RECENTLY VIEWED ============ -->
 <section id="recentlyViewedWrap" class="recent-wrap hidden" aria-label="Recently viewed products">
@@ -799,6 +830,7 @@ body{background:var(--page-bg)!important;}
         <button data-v="1" aria-label="1 star">★</button><button data-v="2" aria-label="2 stars">★</button><button data-v="3" aria-label="3 stars">★</button><button data-v="4" aria-label="4 stars">★</button><button data-v="5" aria-label="5 stars">★</button>
       </div>
       <div style="margin-top:10px;">
+        <input id="pdReviewName" type="text" maxlength="40" placeholder="Your name *" autocomplete="name" style="width:100%;margin-bottom:8px;padding:12px;border:1px solid var(--panel-border);border-radius:12px;background:var(--panel);color:var(--text);font:inherit;">
         <textarea id="pdReviewText" rows="3" maxlength="500" placeholder="Write your honest review (optional)..." style="width:100%;resize:vertical;padding:12px;border:1px solid var(--panel-border);border-radius:12px;background:var(--panel);color:var(--text);font:inherit;"></textarea>
         <button class="btn btn-primary" id="pdReviewSubmit" style="margin-top:8px;width:100%;">Submit Rating & Review</button>
       </div>
@@ -1296,6 +1328,7 @@ function listenProductsForCurrentRole(){
 
 function applySettingsToDom(){
   $("heroStoreNameSmall").textContent = (settings.storeName || "Usman Store").toUpperCase();
+  const hb=$("headerBrand"); if(hb) hb.textContent = settings.storeName || "Usman Store";
   $("heroTitle").textContent = settings.heroTitle || "USMAN STORE";
   $("heroDesc").textContent = settings.heroDesc || "";
   $("footerStoreName").textContent = settings.storeName || "Usman Store";
@@ -1355,24 +1388,22 @@ function renderBanners(){
 
 function renderCategoryRow(){
   const row = $("categoryRow");
-  let html = `<button class="pill ${activeCategory==='all'?'active':''}" data-cat="all">All Products</button>`;
+  let html = `<button type="button" class="cat-btn ${activeCategory==='all'?'active':''}" data-cat="all">All Products</button>`;
   categories.forEach(c=>{
-    html += `<button class="pill ${activeCategory===c.id?'active':''}" data-cat="${c.id}">${escapeHtml(c.name)}</button>`;
+    html += `<button type="button" class="cat-btn ${activeCategory===c.id?'active':''}" data-cat="${c.id}">${escapeHtml(c.name)}</button>`;
   });
   row.innerHTML = html;
   row.querySelectorAll("[data-cat]").forEach(btn=>{
-    btn.addEventListener("click", ()=>{ activeCategory = btn.getAttribute("data-cat"); renderCategoryRow(); renderProducts(); });
+    btn.addEventListener("click", ()=>{
+      activeCategory = btn.getAttribute("data-cat");
+      renderCategoryRow(); renderProducts();
+      const rl=$("resultsLine");
+      if(rl) rl.scrollIntoView({behavior:"smooth",block:"start"});   // jump to the products of this category
+    });
   });
 }
 
-$("sortRow").querySelectorAll(".pill.sort").forEach(btn=>{
-  btn.addEventListener("click", ()=>{
-    activeSort = btn.getAttribute("data-sort");
-    $("sortRow").querySelectorAll(".pill.sort").forEach(b=>b.classList.remove("active"));
-    btn.classList.add("active");
-    renderProducts();
-  });
-});
+$("sortSelect").addEventListener("change", ()=>{ activeSort = $("sortSelect").value; renderProducts(); });
 
 /* ---------------------------------------------------------------
    7. SEARCH (debounced, checks for hidden admin code)
@@ -1416,6 +1447,12 @@ function getFilteredSortedProducts(){
   if(activeSort === "lowhigh") list.sort((a,b)=>(a.price||0)-(b.price||0));
   else if(activeSort === "highlow") list.sort((a,b)=>(b.price||0)-(a.price||0));
   else list.sort((a,b)=>(b.createdAt&&b.createdAt.seconds||0)-(a.createdAt&&a.createdAt.seconds||0));
+  const rl=$("resultsLine");
+  if(rl){
+    const cat=categories.find(c=>c.id===activeCategory);
+    const where=activeCategory==="all"?"all products":escapeHtml(cat?cat.name:"this category");
+    rl.innerHTML=`Showing <strong>${list.length}</strong> product${list.length===1?"":"s"} in <strong>${where}</strong>`;
+  }
   return list;
 }
 
@@ -1548,6 +1585,7 @@ function renderProducts(){
           <div class="card-star-input" data-card-stars="${p.id}" style="display:flex;gap:5px;margin-bottom:9px;">
             ${[1,2,3,4,5].map(n=>`<button type="button" data-action="card-star" data-id="${p.id}" data-v="${n}" aria-label="${n} stars" style="border:0;background:transparent;color:#d49b2e;font-size:23px;padding:0 3px;">☆</button>`).join('')}
           </div>
+          <input data-card-name="${p.id}" type="text" maxlength="40" placeholder="Your name *" autocomplete="name" value="${escapeHtml(getSavedReviewerName())}" style="width:100%;margin-bottom:8px;padding:10px;border:1px solid var(--panel-border);border-radius:10px;background:#fff;color:#222;font:inherit;font-size:13px;">
           <textarea data-card-review="${p.id}" maxlength="500" rows="2" placeholder="Write your review (optional)..." style="width:100%;resize:vertical;padding:10px;border:1px solid var(--panel-border);border-radius:10px;background:#fff;color:#222;font:inherit;font-size:13px;"></textarea>
           <button type="button" class="btn btn-primary" data-action="card-review-submit" data-id="${p.id}" style="width:100%;margin-top:8px;">Submit Rating &amp; Review</button>
           <div data-card-reviews="${p.id}" style="margin-top:9px;font-size:12px;color:var(--muted);">Customer ratings and reviews appear here.</div>
@@ -1577,11 +1615,17 @@ productGridEl.addEventListener("click", async e=>{
     e.stopPropagation();
     const btn=target, wrap=productGridEl.querySelector(`[data-card-stars="${id}"]`), stars=Number(wrap?.dataset.selected||0), field=productGridEl.querySelector(`[data-card-review="${id}"]`), review=(field?.value||'').trim();
     if(!stars){toast('Please select a star rating first.','error');return;}
+    const nameField=productGridEl.querySelector(`[data-card-name="${id}"]`), name=cleanReviewerName(nameField?.value);
+    if(!name){toast('Please write your name.','error');nameField&&nameField.focus();return;}
     if(review.length>500){toast('Review must be 500 characters or fewer.','error');return;}
+    const wait=reviewCooldownLeft(id);
+    if(wait>0){toast(`Thori der ruken, ${wait} second baad dobara review de sakte hain.`,'error');return;}
     btn.disabled=true;btn.textContent='Submitting...';
     try{
       const uid=getAnonId();
-      await db.collection('ratings').doc(id+'_'+uid).set({productId:id,stars,review,uid,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+      await db.collection('ratings').add({productId:id,stars,review,name,uid,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+      saveReviewerName(name);markReviewSent(id);
+      if(wrap){wrap.dataset.selected='';wrap.querySelectorAll('[data-action="card-star"]').forEach(x=>{x.textContent='☆';});}
       if(field) field.value='';
       toast('Rating submitted successfully!','success');
       const snap=await db.collection('ratings').where('productId','==',id).get();
@@ -1590,7 +1634,7 @@ productGridEl.addEventListener("click", async e=>{
       const ratingEl=productGridEl.querySelector(`#cardRating-${CSS.escape(id)}`);
       if(ratingEl) ratingEl.textContent=valid.length?`★ ${avg.toFixed(1)} (${valid.length})`:'No ratings yet';
       const reviewBox=productGridEl.querySelector(`[data-card-reviews="${id}"]`);
-      if(reviewBox){const written=valid.filter(r=>(r.review||'').trim()).slice(-3).reverse();reviewBox.innerHTML=written.length?'<strong>Customer reviews</strong>'+written.map(r=>`<div style="padding:7px 0;border-top:1px solid var(--panel-border);"><span style="color:#d49b2e;">${'★'.repeat(Number(r.stars))}</span><div style="margin-top:3px;overflow-wrap:anywhere;">${escapeHtml(r.review)}</div></div>`).join(''):'No written reviews yet.';}
+      if(reviewBox){const written=valid.filter(r=>(r.review||'').trim()).slice(-3).reverse();reviewBox.innerHTML=written.length?'<strong>Customer reviews</strong>'+written.map(r=>`<div style="padding:7px 0;border-top:1px solid var(--panel-border);"><span style="color:#d49b2e;">${'★'.repeat(Number(r.stars))}</span><div style="margin-top:3px;overflow-wrap:anywhere;">${escapeHtml(r.review)}</div><div style="margin-top:3px;font-size:11px;"><strong>👤 ${escapeHtml(r.name||'Customer')}</strong></div></div>`).join(''):'No written reviews yet.';}
     }catch(err){console.error(err);toast('Could not submit review. Check connection/permissions.','error');}
     finally{btn.disabled=false;btn.textContent='Submit Rating & Review';}
     return;
@@ -1883,7 +1927,8 @@ function openProductDetail(id){
   $("pdWhatsapp").textContent = "Order via WhatsApp";
   selectedReviewStars = 0;
   $("pdReviewText").value = "";
-  const myStars = myRatings[id] || 0;
+  $("pdReviewName").value = getSavedReviewerName();
+  const myStars = 0;
   $("pdStars").querySelectorAll("button").forEach(b=>{
     b.classList.toggle("on", Number(b.getAttribute("data-v")) <= myStars);
   });
@@ -1943,24 +1988,30 @@ $("pdStars").querySelectorAll("button").forEach(b=>{
 
 $("pdReviewSubmit").addEventListener("click", async ()=>{
   if(!currentPdProduct) return;
-  const stars = selectedReviewStars || Number(myRatings[currentPdProduct.id]||0);
+  const stars = selectedReviewStars;
   if(!stars){ toast("Please select a star rating first.","error"); return; }
+  const name = cleanReviewerName($("pdReviewName").value);
+  if(!name){ toast("Please write your name.","error"); $("pdReviewName").focus(); return; }
   const reviewText = $("pdReviewText").value.trim();
   const submitBtn = $("pdReviewSubmit");
   if(reviewText.length > 500){ toast("Review must be 500 characters or fewer.","error"); return; }
+  const productId = currentPdProduct.id;
+  const wait = reviewCooldownLeft(productId);
+  if(wait>0){ toast(`Thori der ruken, ${wait} second baad dobara review de sakte hain.`,"error"); return; }
   submitBtn.disabled = true;
   submitBtn.textContent = "Submitting...";
   try{
-    const productId = currentPdProduct.id;
     const uid = getAnonId();
-    await db.collection("ratings").doc(productId + "_" + uid).set({
-      productId, stars, review: reviewText, uid,
+    await db.collection("ratings").add({
+      productId, stars, review: reviewText, name, uid,
       updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-    }, {merge:true});
-    myRatings[productId] = stars;
-    try{ localStorage.setItem("ahmad_myratings", JSON.stringify(myRatings)); }catch(_){}
-    selectedReviewStars = stars;
-    toast("Your rating has been submitted.","success");
+    });
+    saveReviewerName(name);
+    markReviewSent(productId);
+    selectedReviewStars = 0;
+    $("pdReviewText").value = "";
+    $("pdStars").querySelectorAll("button").forEach(x=>x.classList.remove("on"));
+    toast("Thank you! Your review has been submitted.","success");
     const fresh = await db.collection("ratings").where("productId","==",productId).get();
     renderProductReviews(productId, fresh.docs.map(d=>({id:d.id,...d.data()})));
   }catch(e){ console.error("Rating/review submit failed:",e); toast("Could not submit. Check Firestore permissions or connection.","error"); }
@@ -1984,12 +2035,21 @@ function renderProductReviews(productId, docs){
       '<div style="padding:10px;margin-bottom:8px;border:1px solid var(--panel-border);border-radius:12px;background:var(--panel);">' +
       '<div style="color:#d49b2e;letter-spacing:2px;">'+'★'.repeat(Number(r.stars))+'<span style="color:var(--muted);">'+'☆'.repeat(5-Number(r.stars))+'</span></div>' +
       '<div style="font-size:13px;line-height:1.5;margin-top:5px;white-space:pre-wrap;overflow-wrap:anywhere;">'+escapeHtml(r.review)+'</div>' +
-      '<div style="font-size:10px;color:var(--muted);margin-top:6px;">Customer review</div></div>'
+      '<div style="font-size:11px;color:var(--muted);margin-top:7px;display:flex;justify-content:space-between;gap:8px;"><strong style="color:var(--text);">👤 '+escapeHtml(r.name||"Customer")+'</strong><span>'+escapeHtml(reviewDateText(r))+'</span></div></div>'
     ).join("")
     : '<div style="font-size:12px;color:var(--muted);padding:4px 0;">No written reviews yet.</div>';
   box.innerHTML = summary + list;
 }
 
+const REVIEW_COOLDOWN_MS=30000;
+function getSavedReviewerName(){ try{ return localStorage.getItem("ahmad_reviewer_name")||""; }catch(_){ return ""; } }
+function cleanReviewerName(v){ return String(v||"").replace(/\s+/g," ").trim().slice(0,40); }
+function saveReviewerName(n){ try{ localStorage.setItem("ahmad_reviewer_name",n); }catch(_){} }
+function reviewCooldownLeft(pid){
+  try{ const t=Number(localStorage.getItem("ahmad_lastreview_"+pid)||0); return Math.max(0,Math.ceil((REVIEW_COOLDOWN_MS-(Date.now()-t))/1000)); }catch(_){ return 0; }
+}
+function markReviewSent(pid){ try{ localStorage.setItem("ahmad_lastreview_"+pid,String(Date.now())); }catch(_){} }
+function reviewDateText(r){ const sec=r&&r.updatedAt&&r.updatedAt.seconds; return sec?new Date(sec*1000).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):""; }
 function getAnonId(){
   let id = localStorage.getItem("ahmad_anon_id");
   if(!id){ id = "anon_" + Math.random().toString(36).slice(2) + Date.now(); localStorage.setItem("ahmad_anon_id", id); }
